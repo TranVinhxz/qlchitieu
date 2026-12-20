@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+_tmp
+_wheels
+_ollama_models
+frontend/node_modules
+frontend/dist
+backend/.env
+backend/uploads
+backend/smartspend.db
+*.log

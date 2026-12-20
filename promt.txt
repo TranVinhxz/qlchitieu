@@ -1,0 +1,544 @@
+Đã chốt 3 quyết định quan trọng. Tao cập nhật đặc tả SmartSpend theo hướng **Dashboard-first + AI-assisted + Multi-wallet**.
+
+Có một điểm cần giữ nhất quán: ngân sách ăn uống không phải một hệ thống ngân sách độc lập. Nó là một danh mục trong ngân sách chi tiêu chung. Tính năng lập thực đơn sẽ sử dụng ngân sách và số tiền còn lại của danh mục này để tư vấn.
+
+# **1. Đặc tả sản phẩm sau khi cập nhật**
+
+# **SmartSpend AI**
+
+Trợ lý tài chính cá nhân thông minh kết hợp lập kế hoạch bữa ăn tiết kiệm.
+
+**Dashboard-first**
+
+Mở ứng dụng vào Tổng quan.
+
+**Multi-wallet**
+
+Một người dùng, nhiều ví cá nhân.
+
+**AI Assistant**
+
+Chat, phân tích, hỗ trợ thao tác.
+
+**Meal Planning**
+
+Lập thực đơn theo ngân sách ăn uống.
+
+## **1.1. Menu chính thức**
+
+**SmartSpend**
+
+**Tổng quan**
+
+Màn hình mặc định
+
+**Trợ lý AI**
+
+Trò chuyện và điều khiển chức năng
+
+**Giao dịch**
+
+Thu nhập, chi tiêu, chuyển ví
+
+**Ví & Ngân sách**
+
+Nhiều ví và hạn mức chi tiêu
+
+**Quỹ tiết kiệm**
+
+Theo dõi mục tiêu tích lũy
+
+**Kế hoạch bữa ăn**
+
+Thực đơn và danh sách đi chợ
+
+**Báo cáo**
+
+Thống kê và phân tích
+
+Quét hóa đơn
+
+Cài đặt
+
+Quét hóa đơn là tiện ích truy cập nhanh, không cần chiếm một mục chính. Có thể mở từ Dashboard, Giao dịch hoặc Trợ lý AI.
+
+# **2. Đặc tả Dashboard**
+
+Dashboard là trang đầu tiên sau khi đăng nhập.
+
+[Moniqo - AI Fintech Dashboard UI Design by BayFi UI/UX® for BayFi® on Dribbble](https://images.openai.com/static-rsc-4/wfNckN2imglfV9IW2db0TFbOw42gaq0I3i5qK-3S45UwsViiXB7NRJ4OSZpjC4C0ROxNFvGdXZTIOmLC5kk_z5o0O3DjmboujTOabhyzLQzNA_btUeWsZGfPnvkXLkjHlmC54NyHUXHxd8X8AUxBHZLsedna6Xt3cyK13Ho5NKg?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27166693-Moniqo-AI-Fintech-Dashboard-UI-Design?utm_source=chatgpt.com)
+
+Thứ tự nội dung đề xuất:
+
+| Khu vực      | Nội dung                            |
+| ------------ | ----------------------------------- |
+| Header       | Xin chào, tháng hiện tại, thông báo |
+| Tổng quan    | Tổng thu, tổng chi, số dư           |
+| Ví của tôi   | Danh sách ví và số dư từng ví       |
+| Ngân sách    | Đã sử dụng và còn lại               |
+| Biểu đồ      | Thu chi theo tháng                  |
+| Giao dịch    | Các giao dịch gần đây               |
+| AI Assistant | Lối tắt hỏi AI                      |
+| Tiết kiệm    | Tiến độ mục tiêu tiết kiệm          |
+
+**Quy tắc UI:** Không biến Dashboard thành nơi hiển thị mọi chức năng. Chỉ hiển thị thông tin quan trọng, các thao tác chi tiết được chuyển sang trang tương ứng.
+
+# **3. Đặc tả quản lý nhiều ví**
+
+Một tài khoản có thể tạo nhiều ví cá nhân.
+
+Ví dụ:
+
+| Ví          | Loại     | Số dư minh họa |
+| ----------- | -------- | -------------- |
+| Tiền mặt    | Cash     | 1.000.000đ     |
+| Vietcombank | Bank     | 5.000.000đ     |
+| MoMo        | E-wallet | 500.000đ       |
+| Tiết kiệm   | Savings  | 10.000.000đ    |
+
+Người dùng có thể:
+
+- Tạo, chỉnh sửa và ẩn ví.
+- Đặt tên, chọn loại ví.
+- Theo dõi số dư.
+- Xem lịch sử giao dịch theo từng ví.
+- Chuyển tiền giữa các ví thuộc cùng tài khoản.
+
+### **Luồng chuyển tiền giữa các ví**
+
+**Ví nguồn: Tiền mặt**
+
+# **1.000.000đ**
+
+**Chuyển 500.000đ**
+
+**Ví nhận: MoMo**
+
+# **500.000đ**
+
+Minh họa luồng nghiệp vụ, không phải số dư thực tế.
+
+Sau khi xác nhận:
+
+- Ví tiền mặt giảm 500.000đ.
+- Ví MoMo tăng 500.000đ.
+- Tổng tài sản không đổi.
+- Không ghi nhận khoản chuyển tiền là thu nhập hoặc chi tiêu.
+
+Nên lưu hai bản ghi chuyển tiền có liên kết chung `transfer_group_id` hoặc một bản ghi transfer riêng cùng hai bút toán, để dễ kiểm toán và truy vết.
+
+# **4. Đặc tả ngân sách tích hợp**
+
+Đây là thay đổi nghiệp vụ quan trọng.
+
+Không tạo một bảng ngân sách riêng cho ăn uống. Thay vào đó, tạo ngân sách chung theo tháng và danh mục.
+
+Ví dụ:
+
+**Ngân sách tháng 12/2026**
+
+# **5.000.000đ**
+
+Tổng ngân sách minh họa
+
+**Ăn uống**
+
+1.500.000đ
+
+**Mua sắm**
+
+1.000.000đ
+
+**Đi lại**
+
+500.000đ
+
+**Học tập**
+
+500.000đ
+
+**Khác**
+
+1.500.000đ
+
+Số liệu chỉ để minh họa cách trình bày.
+
+Các giao dịch ăn uống sẽ tự động được tính vào danh mục Ăn uống.
+
+### **Kết nối với gợi ý bữa ăn**
+
+Ví dụ người dùng có ngân sách ăn uống 1.500.000đ/tháng.
+
+- Đã chi: 900.000đ.
+- Còn lại: 600.000đ.
+- Còn 10 ngày trong tháng.
+
+AI có thể đề xuất mức chi trung bình khoảng 60.000đ/ngày.
+
+AI sử dụng dữ liệu ngân sách thực tế từ backend, sau đó lập thực đơn phù hợp.
+
+Nếu người dùng muốn thực đơn 100.000đ/ngày, AI phải thông báo rằng mức đề xuất vượt ngân sách còn lại và hỏi có muốn điều chỉnh không.
+
+# **5. Đặc tả AI và luồng hội thoại**
+
+AI sẽ có hai loại nhiệm vụ:
+
+| Nhóm      | Ví dụ                                        |
+| --------- | -------------------------------------------- |
+| Truy vấn  | Hỏi số dư, thống kê thu chi, tìm giao dịch   |
+| Thực hiện | Tạo giao dịch, ngân sách, mục tiêu, thực đơn |
+
+### **Quy trình xử lý chuẩn**
+
+\#chatgpt-mermaid-\_r_nq\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_nq\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_nq\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_nq\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_nq\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_nq\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_nq\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_nq\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_nq\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_nq\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_nq\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_nq\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_nq\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_nq\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_nq\_ p{margin:0;}#chatgpt-mermaid-\_r_nq\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_nq\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_nq\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_nq\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_nq\_ .label text,#chatgpt-mermaid-\_r_nq\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_nq\_ .node rect,#chatgpt-mermaid-\_r_nq\_ .node circle,#chatgpt-mermaid-\_r_nq\_ .node ellipse,#chatgpt-mermaid-\_r_nq\_ .node polygon,#chatgpt-mermaid-\_r_nq\_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_nq\_ .rough-node .label text,#chatgpt-mermaid-\_r_nq\_ .node .label text,#chatgpt-mermaid-\_r_nq\_ .image-shape .label,#chatgpt-mermaid-\_r_nq\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_nq\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_nq\_ .rough-node .label,#chatgpt-mermaid-\_r_nq\_ .node .label,#chatgpt-mermaid-\_r_nq\_ .image-shape .label,#chatgpt-mermaid-\_r_nq\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_nq\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_nq\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_nq\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_nq\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_nq\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_nq\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_nq\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_nq\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_nq\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_nq\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_nq\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_nq\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_nq\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_nq\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_nq\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_nq\_ .icon-shape,#chatgpt-mermaid-\_r_nq\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_nq\_ .icon-shape p,#chatgpt-mermaid-\_r_nq\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_nq\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_nq\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_nq\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_nq\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_nq\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_nq\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_nq\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_nq\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_nq\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_nq\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_nq\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_nq\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_nq\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_nq\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_nq\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_nq\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-\_r_nq\_ .node rect,#chatgpt-mermaid-\_r_nq\_ .node circle,#chatgpt-mermaid-\_r_nq\_ .node ellipse,#chatgpt-mermaid-\_r_nq\_ .node polygon,#chatgpt-mermaid-\_r_nq\_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_nq\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_nq\_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_nq\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_nq\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_nq\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Người dùng nhập yêu cầuAI nhận diện ý địnhTrích xuất thông tinThông tin đầy đủ?AI hỏi lạiKiểm tra nghiệp vụ bằngBackendHợp lệ?Hiển thị bản xem trướcNgười dùng xác nhận?Hủy hoặc chỉnh sửaGọi API thực hiệnCập nhật databaseThông báo kết quảKhôngCóKhôngCóKhôngCó
+
+AI không được tự tạo dữ liệu tài chính nếu người dùng chưa cung cấp đủ thông tin. Các thao tác ghi dữ liệu phải có xác nhận rõ ràng.
+
+# **6. Cập nhật database**
+
+Tao đề xuất database như sau:
+
+| Bảng                  | Vai trò                              |
+| --------------------- | ------------------------------------ |
+| users                 | Tài khoản                            |
+| user_settings         | Thiết lập và cá tính AI              |
+| wallets               | Nhiều ví của một người dùng          |
+| categories            | Danh mục thu chi                     |
+| transactions          | Giao dịch tài chính                  |
+| budgets               | Ngân sách theo danh mục và thời gian |
+| savings_goals         | Mục tiêu tiết kiệm                   |
+| transfers             | Lịch sử chuyển ví                    |
+| receipts              | Hóa đơn                              |
+| receipt_items         | Chi tiết hóa đơn                     |
+| food_products         | Thực phẩm                            |
+| food_prices           | Giá thực phẩm                        |
+| recipes               | Công thức món ăn                     |
+| recipe_ingredients    | Nguyên liệu                          |
+| meal_plans            | Kế hoạch bữa ăn                      |
+| meal_plan_items       | Món ăn trong kế hoạch                |
+| shopping_lists        | Danh sách đi chợ                     |
+| chatbot_conversations | Hội thoại                            |
+| chatbot_messages      | Tin nhắn                             |
+| alerts                | Cảnh báo                             |
+
+Các trường quan trọng:
+
+`wallets`
+
+- `id`
+- `user_id`
+- `name`
+- `wallet_type`
+- `initial_balance`
+- `is_active`
+- `created_at`
+
+`transactions`
+
+- `id`
+- `user_id`
+- `wallet_id`
+- `category_id`
+- `transaction_type`
+- `amount`
+- `description`
+- `transaction_date`
+- `status`
+- `created_at`
+
+`budgets`
+
+- `id`
+- `user_id`
+- `category_id`
+- `amount_limit`
+- `period_type`
+- `start_date`
+- `end_date`
+
+`transfers`
+
+- `id`
+- `user_id`
+- `source_wallet_id`
+- `destination_wallet_id`
+- `amount`
+- `transfer_date`
+- `status`
+
+`budgets.category_id` có thể để null nếu cần ngân sách tổng. Ngân sách ăn uống được quản lý thông qua category tương ứng, không tạo một cơ chế ngân sách thứ hai.
+
+# **7. Đặc tả API**
+
+| API                       | Chức năng           |
+| ------------------------- | ------------------- |
+| `GET /api/dashboard`      | Tổng quan           |
+| `GET /api/wallets`        | Danh sách ví        |
+| `POST /api/wallets`       | Tạo ví              |
+| `PATCH /api/wallets/{id}` | Sửa ví              |
+| `GET /api/transactions`   | Lịch sử giao dịch   |
+| `POST /api/transactions`  | Tạo giao dịch       |
+| `POST /api/transfers`     | Chuyển ví           |
+| `GET /api/budgets`        | Danh sách ngân sách |
+| `POST /api/budgets`       | Tạo ngân sách       |
+| `GET /api/savings-goals`  | Mục tiêu tiết kiệm  |
+| `POST /api/ai/chat`       | Gửi yêu cầu đến AI  |
+| `POST /api/receipts/scan` | Quét hóa đơn        |
+| `GET /api/meal-plans`     | Lấy kế hoạch bữa ăn |
+| `POST /api/meal-plans`    | Tạo kế hoạch bữa ăn |
+
+Tất cả endpoint tài chính cần xác thực và kiểm tra quyền sở hữu dữ liệu theo `user_id`.
+
+# **8. Luồng triển khai cập nhật**
+
+- **Giai đoạn 1 – Nền tảng tài chính**
+
+  Database, đăng nhập, nhiều ví, giao dịch và chuyển ví.
+- **Giai đoạn 2 – Dashboard và ngân sách**
+
+  Tổng quan, biểu đồ, ngân sách theo danh mục, cảnh báo.
+- **Giai đoạn 3 – AI Assistant**
+
+  Chat, nhận diện ý định, gọi API, hỏi lại và xác nhận.
+- **Giai đoạn 4 – Quét hóa đơn**
+
+  PaddleOCR, xử lý dữ liệu, kiểm tra và xác nhận giao dịch.
+- **Giai đoạn 5 – Bữa ăn tiết kiệm**
+
+  Món ăn, dữ liệu giá, thực đơn và danh sách đi chợ.
+- **Giai đoạn 6 – Hoàn thiện**
+
+  Báo cáo, cá tính AI, kiểm thử bảo mật và giao diện responsive.
+
+# **9. Prompt cập nhật cho coding agent**
+
+Đây là phần đặc tả có thể đưa trực tiếp vào DeepSeek Harness/Copilot để cập nhật dự án hiện tại.
+
+# SMARTSPEND AI – UPDATED TECHNICAL SPECIFICATION
+
+## A. FINAL PRODUCT DECISIONS
+
+The following decisions are confirmed and must not be changed without asking the project owner:
+
+1. Default landing page after login: Dashboard.
+2. Finance scope: Personal finance only.
+3. Wallet management: Multiple personal wallets per user.
+4. Meal planning: Keep and integrate with the main finance budget.
+5. Meal budget is NOT a separate budgeting system. Food spending is tracked under the regular expense category "Ăn uống".
+6. AI Assistant is a major feature and must support natural-language interactions.
+
+No family wallets, shared wallets, or multi-user household finance features in the current scope.
+
+## B. USER EXPERIENCE
+
+Main navigation:
+
+1. Tổng quan
+2. Trợ lý AI
+3. Giao dịch
+4. Ví & Ngân sách
+5. Quỹ tiết kiệm
+6. Kế hoạch bữa ăn
+7. Báo cáo
+
+Secondary utilities:
+
+- Quét hóa đơn
+- Cài đặt
+
+Dashboard must be the default landing page.
+
+The Dashboard must display:
+
+- Total income.
+- Total expenses.
+- Current balance.
+- Wallet summaries.
+- Budget progress.
+- Income/expense chart.
+- Recent transactions.
+- Savings progress.
+- AI Assistant entry point.
+
+Avoid displaying every feature on the Dashboard.
+
+## C. MULTIPLE PERSONAL WALLETS
+
+A user can create multiple wallets:
+
+- Cash.
+- Bank account.
+- E-wallet.
+- Savings wallet.
+- Custom wallet.
+
+Every wallet belongs to exactly one user.
+
+Required functionality:
+
+- Create wallet.
+- Edit wallet.
+- Archive/deactivate wallet.
+- View wallet balance.
+- Filter transactions by wallet.
+- Transfer funds between personal wallets.
+
+Transfers must not be counted as income or expenses.
+
+Use a consistent transaction/transfer accounting design. Transfers must have traceable source and destination records and must not double-count assets.
+
+## D. INTEGRATED BUDGETING
+
+Budgets are managed by period and expense category.
+
+Example:
+
+- Food: 1,500,000 VND/month.
+- Shopping: 1,000,000 VND/month.
+- Transportation: 500,000 VND/month.
+
+Meal planning uses the existing Food category budget.
+
+Do not create a second independent meal-budget mechanism.
+
+Meal planning must:
+
+1. Retrieve the user's food budget.
+2. Calculate actual food spending from saved transactions.
+3. Calculate remaining budget.
+4. Estimate an appropriate daily meal budget using the remaining period.
+5. Recommend meals based on available food prices and ingredients.
+6. Warn the user when the requested plan exceeds the remaining budget.
+7. Ask for approval before changing any financial budget.
+
+All monetary calculations must be performed by the backend using Decimal/Numeric types.
+
+## E. AI ASSISTANT
+
+AI must support:
+
+- Natural-language transaction creation.
+- Income and expense queries.
+- Budget creation and queries.
+- Wallet queries.
+- Savings goals.
+- Receipt processing.
+- Meal suggestions.
+- Financial analysis.
+
+Mandatory AI workflow:
+
+1. Identify intent.
+2. Extract required fields.
+3. Detect missing or ambiguous information.
+4. Ask the user when information is missing.
+5. Validate information using backend services.
+6. Show an action preview.
+7. Wait for explicit confirmation for write operations.
+8. Execute the corresponding API.
+9. Return the actual API result.
+
+Never fabricate transaction records, balances, prices, or financial statistics.
+
+Never execute an ambiguous write operation.
+
+## F. MEAL PLANNING
+
+Meal planning is an integrated SmartSpend feature.
+
+It must support:
+
+- Daily and weekly meal plans.
+- Budget-aware meal suggestions.
+- Recipes and ingredients.
+- Available ingredients.
+- Shopping list generation.
+- Estimated grocery costs.
+
+Use actual product-price records from the database or an approved data source.
+
+Do not let the LLM invent grocery prices.
+
+Meal suggestions should use the remaining Food category budget and account for the user's actual food expenses.
+
+## G. TECHNICAL ARCHITECTURE
+
+Frontend:
+
+- React.
+- Vite.
+- TypeScript.
+- Existing UI component library, if available.
+- Recharts for financial charts.
+
+Backend:
+
+- FastAPI.
+- SQLAlchemy.
+- Alembic.
+- Pydantic.
+- JWT authentication.
+
+Database:
+
+- PostgreSQL for structured application data.
+- Qdrant only for relevant RAG knowledge, such as recipes and cooking information.
+
+AI:
+
+- Ollama.
+- Qwen3 local model.
+- Prompt engineering and tool/function calling.
+- RAG for meal and recipe knowledge.
+
+OCR:
+
+- PaddleOCR.
+- Backend validation.
+- User confirmation before saving extracted transactions.
+
+## H. SECURITY AND DATA INTEGRITY
+
+- Every personal financial record must belong to an authenticated user.
+- Validate wallet ownership before creating transactions or transfers.
+- Validate category ownership and transaction permissions.
+- Use database transactions for wallet transfers.
+- Prevent duplicate receipt submissions.
+- Do not expose personal financial records to other users.
+- Use Decimal/Numeric for monetary amounts.
+- Log important financial changes.
+
+## I. IMPLEMENTATION RULES
+
+Before editing:
+
+1. Inspect the existing repository.
+2. Read README, API.md, ARCHITECTURE.md, DATABASE.md and related documentation.
+3. Inspect existing database models and migrations.
+4. Inspect current frontend routes and components.
+5. Identify existing functionality that can be reused.
+
+Do not rewrite the entire application unnecessarily.
+
+Do not remove existing working features without approval.
+
+Do not silently change the confirmed business requirements.
+
+If a technical or business requirement is unclear, STOP and ask the project owner before implementation.
+
+Implement incrementally, test each stage, and report:
+
+- Files changed.
+- Database changes.
+- API changes.
+- Features completed.
+- Tests executed.
+- Remaining issues.
+
+The final product must feel like a practical personal finance application with a simple Dashboard-first experience and an intelligent conversational assistant.
+
+**Khuyến nghị triển khai:** Đừng để coding agent sửa toàn bộ dự án ngay. Cho nó đọc repository và đối chiếu database hiện tại với đặc tả mới trước. Đặc biệt, cần kiểm tra cấu trúc `transactions`, `wallets` và `budgets` để tránh tạo bảng trùng hoặc làm mất dữ liệu đang có.
+
+Bước tiếp theo hợp lý nhất là triển khai **Giai đoạn 1: nhiều ví + giao dịch + chuyển ví**, sau đó mới kết nối AI vào các nghiệp vụ này.

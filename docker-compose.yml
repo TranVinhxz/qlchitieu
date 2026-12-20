@@ -1,0 +1,102 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartspend-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smartspend}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartspend}
+      POSTGRES_DB: ${POSTGRES_DB:-smartspend}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartspend} -d ${POSTGRES_DB:-smartspend}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: smartspend-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: smartspend-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # Không khai báo GPU mặc định (chạy CPU). Nếu có NVIDIA GPU + nvidia-container-toolkit:
+    # bỏ comment phần dưới.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smartspend-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      ollama:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-smartspend}:${POSTGRES_PASSWORD:-smartspend}@postgres:5432/${POSTGRES_DB:-smartspend}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-please-0123456789abcdef}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-bge-m3}
+      OLLAMA_TIMEOUT: ${OLLAMA_TIMEOUT:-240}
+      OLLAMA_EMBED_TIMEOUT: ${OLLAMA_EMBED_TIMEOUT:-300}
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: smartspend_knowledge
+      RAG_ENABLED: "true"
+      OCR_ENGINE: ${OCR_ENGINE:-auto}
+      UPLOAD_DIR: /app/backend/uploads
+      AUTO_CREATE_TABLES: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads_data:/app/backend/uploads
+
+  frontend:
+    image: nginx:1.27-alpine
+    container_name: smartspend-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  ollama_data:
+  uploads_data:
